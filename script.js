@@ -1,10 +1,12 @@
 // ==========================================
 // GUNJAN BIRTHDAY SURPRISE
-// JAVASCRIPT
+// COMPLETE JAVASCRIPT
 // ==========================================
 
 
+// ==========================================
 // 1. ELEMENTS
+// ==========================================
 
 const screens = document.querySelectorAll(".screen");
 
@@ -14,8 +16,8 @@ const musicToggle = document.getElementById("musicToggle");
 const giftButton = document.getElementById("openGift");
 
 const balloons = document.querySelectorAll(".balloon");
-
 const balloonNext = document.getElementById("balloonNext");
+const balloonStatus = document.getElementById("balloonStatus");
 
 const blowButton = document.getElementById("blowCandle");
 const flame = document.getElementById("flame");
@@ -46,7 +48,8 @@ function createBackgroundHeart() {
 
     heart.style.left = Math.random() * 100 + "vw";
 
-    heart.style.fontSize = (12 + Math.random() * 18) + "px";
+    heart.style.fontSize =
+        (12 + Math.random() * 18) + "px";
 
     const duration = 8 + Math.random() * 8;
 
@@ -60,16 +63,17 @@ function createBackgroundHeart() {
 
 }
 
+
+// Start floating hearts
+
 createBackgroundHeart();
 
-const heartInterval = setInterval(createBackgroundHeart, 650);
+setInterval(createBackgroundHeart, 650);
 
 
 // ==========================================
 // 3. MUSIC SYSTEM
 // ==========================================
-
-let musicPlaying = false;
 
 async function startMusic() {
 
@@ -78,8 +82,6 @@ async function startMusic() {
     try {
 
         await music.play();
-
-        musicPlaying = true;
 
         if (musicToggle) {
             musicToggle.innerHTML = "♫ <span>Music On</span>";
@@ -104,8 +106,6 @@ function stopMusic() {
 
     music.pause();
 
-    musicPlaying = false;
-
     if (musicToggle) {
         musicToggle.innerHTML = "♫ <span>Music Off</span>";
     }
@@ -117,7 +117,7 @@ if (musicToggle) {
 
     musicToggle.addEventListener("click", function () {
 
-        if (music && music.paused) {
+        if (music.paused) {
             startMusic();
         } else {
             stopMusic();
@@ -142,11 +142,19 @@ if (giftButton) {
 
         giftOpened = true;
 
+        // Start music after user interaction
+
         startMusic();
+
+        // Open gift box
 
         giftButton.classList.add("open");
 
+        // Create sparkles
+
         createGiftSparkles();
+
+        // Open birthday wish screen
 
         setTimeout(function () {
 
@@ -159,7 +167,7 @@ if (giftButton) {
 }
 
 
-// Gift opening sparkles
+// Gift sparkles
 
 function createGiftSparkles() {
 
@@ -178,7 +186,8 @@ function createGiftSparkles() {
         sparkle.style.zIndex = "999";
         sparkle.style.pointerEvents = "none";
         sparkle.style.color = "#e879a6";
-        sparkle.style.fontSize = (12 + Math.random() * 20) + "px";
+        sparkle.style.fontSize =
+            (12 + Math.random() * 20) + "px";
 
         document.body.appendChild(sparkle);
 
@@ -204,6 +213,7 @@ function createGiftSparkles() {
         ], {
 
             duration: 1300 + Math.random() * 500,
+
             easing: "cubic-bezier(.2,.7,.3,1)"
 
         });
@@ -218,26 +228,31 @@ function createGiftSparkles() {
 
 
 // ==========================================
-// 5. BALLOON MESSAGE CLEANUP
+// 5. BALLOON LABEL MANAGEMENT
 // ==========================================
 
-// Store original balloon labels and their messages
+// Save original balloon labels.
+// These labels will temporarily move outside
+// the balloon when the balloon is popped.
 
 const balloonLabels = [];
 
 balloons.forEach(function (balloon) {
 
-    const label = balloon.querySelector("span");
-
     balloonLabels.push({
+
         balloon: balloon,
-        label: label
+
+        label: balloon.querySelector("span"),
+
+        originalText: balloon.dataset.word
+
     });
 
 });
 
 
-// Remove all floating balloon messages
+// Clear all floating balloon messages
 
 function clearBalloonMessages() {
 
@@ -245,17 +260,23 @@ function clearBalloonMessages() {
 
         if (!item.label) return;
 
-        // Cancel message animation
+        // Stop any running animation
 
         item.label.getAnimations().forEach(function (animation) {
+
             animation.cancel();
+
         });
 
-        // Restore label inside its original balloon
+        // Put label back inside original balloon
 
         item.balloon.appendChild(item.label);
 
-        // Clear temporary inline styling
+        // Restore original balloon text
+
+        item.label.textContent = item.originalText;
+
+        // Remove temporary styles
 
         item.label.removeAttribute("style");
 
@@ -270,7 +291,8 @@ function clearBalloonMessages() {
 
 function showScreen(screenId) {
 
-    // Clear balloon messages when leaving balloon screen
+    // Remove balloon messages when leaving
+    // the balloon screen
 
     if (screenId !== "balloonScreen") {
 
@@ -278,11 +300,15 @@ function showScreen(screenId) {
 
     }
 
+    // Hide all screens
+
     screens.forEach(function (screen) {
 
         screen.classList.remove("active");
 
     });
+
+    // Show selected screen
 
     const nextScreen = document.getElementById(screenId);
 
@@ -291,6 +317,8 @@ function showScreen(screenId) {
         nextScreen.classList.add("active");
 
     }
+
+    // Scroll to top
 
     window.scrollTo({
 
@@ -303,7 +331,7 @@ function showScreen(screenId) {
 }
 
 
-// All next buttons
+// All buttons having data-next attribute
 
 document.querySelectorAll("[data-next]").forEach(function (button) {
 
@@ -329,19 +357,37 @@ balloons.forEach(function (balloon) {
 
     balloon.addEventListener("click", function () {
 
+        // Prevent popping the same balloon twice
+
         if (balloon.classList.contains("popped")) return;
+
+        // Increase counter
 
         poppedBalloons++;
 
+        // Update counter text
+
+        if (balloonStatus) {
+
+            balloonStatus.textContent =
+                poppedBalloons + " / " +
+                balloons.length + " balloons popped";
+
+        }
+
+        // Get balloon position before pop
+
         const rect = balloon.getBoundingClientRect();
 
-        // Use existing HTML span and data-word
+        // Get existing text span
 
         const label = balloon.querySelector("span");
 
+        // Get text from HTML data-word
+
         const messageText = balloon.dataset.word;
 
-        // Show message after balloon pop
+        // Show message outside balloon
 
         if (label && messageText) {
 
@@ -357,16 +403,20 @@ balloons.forEach(function (balloon) {
 
             label.style.width = "auto";
 
+            label.style.height = "auto";
+
             label.style.zIndex = "1000";
 
             label.style.pointerEvents = "none";
 
             label.style.color = "#bd6389";
 
-            label.style.fontFamily = "'Playfair Display', serif";
+            label.style.fontFamily =
+                "'Playfair Display', serif";
 
             label.style.fontSize =
-                window.innerWidth <= 700 ? "16px" : "22px";
+                window.innerWidth <= 380 ? "12px" :
+                window.innerWidth <= 700 ? "14px" : "21px";
 
             label.style.fontWeight = "700";
 
@@ -376,9 +426,13 @@ balloons.forEach(function (balloon) {
 
             label.style.transform = "translate(-50%, -50%)";
 
-            label.style.animation = "none";
+            label.style.textAlign = "center";
+
+            // Move message outside the balloon
 
             document.body.appendChild(label);
+
+            // Animate message
 
             label.animate([
 
@@ -409,22 +463,24 @@ balloons.forEach(function (balloon) {
 
         }
 
-        // Pop balloon
+        // Pop balloon animation
 
         balloon.classList.add("popped");
 
-        // Sparkle burst
+        // Create sparkle burst
 
         createBalloonSparkles(rect);
 
-        // Show next button after all balloons popped
+        // Show Next Step only after all balloons pop
 
         if (poppedBalloons === balloons.length) {
 
             setTimeout(function () {
 
                 if (balloonNext) {
+
                     balloonNext.classList.remove("hidden");
+
                 }
 
             }, 900);
@@ -437,7 +493,7 @@ balloons.forEach(function (balloon) {
 
 
 // ==========================================
-// BALLOON SPARKLES
+// 8. BALLOON SPARKLES
 // ==========================================
 
 function createBalloonSparkles(rect) {
@@ -487,6 +543,7 @@ function createBalloonSparkles(rect) {
                     Math.sin(angle) * distance + "px) scale(1.2)",
 
                 opacity: 0
+
             }
 
         ], {
@@ -507,7 +564,7 @@ function createBalloonSparkles(rect) {
 
 
 // ==========================================
-// 8. CAKE CANDLE
+// 9. CAKE CANDLE
 // ==========================================
 
 let cakeBlown = false;
@@ -520,19 +577,35 @@ if (blowButton) {
 
         cakeBlown = true;
 
+        // Turn off flame
+
         if (flame) {
+
             flame.classList.add("out");
+
         }
+
+        // Hide candle button
 
         blowButton.classList.add("hidden");
 
+        // Show birthday wish
+
         if (cakeResult) {
+
             cakeResult.classList.remove("hidden");
+
         }
 
+        // Show next button
+
         if (cakeNext) {
+
             cakeNext.classList.remove("hidden");
+
         }
+
+        // Start celebration
 
         startFireworks();
 
@@ -542,7 +615,7 @@ if (blowButton) {
 
 
 // ==========================================
-// 9. FIREWORKS CELEBRATION
+// 10. FIREWORKS CELEBRATION
 // ==========================================
 
 let fireworksRunning = false;
@@ -576,7 +649,7 @@ function startFireworks() {
 }
 
 
-// One firework burst
+// Create one firework burst
 
 function createFireworkBurst() {
 
@@ -585,17 +658,18 @@ function createFireworkBurst() {
     const y = 15 + Math.random() * 55;
 
     const colors = [
+
         "#ff75a8",
         "#ffc857",
         "#c99bff",
         "#ffffff",
         "#ff9e80",
         "#f5b8d5"
+
     ];
 
-    const color = colors[
-        Math.floor(Math.random() * colors.length)
-    ];
+    const color =
+        colors[Math.floor(Math.random() * colors.length)];
 
     for (let i = 0; i < 28; i++) {
 
@@ -603,7 +677,8 @@ function createFireworkBurst() {
 
         particle.className = "celebration-sparkle";
 
-        particle.textContent = Math.random() > 0.5 ? "✦" : "•";
+        particle.textContent =
+            Math.random() > 0.5 ? "✦" : "•";
 
         particle.style.left = x + "vw";
 
@@ -658,7 +733,8 @@ function createCelebrationHearts() {
 
         heart.style.top = "-30px";
 
-        heart.style.fontSize = (15 + Math.random() * 22) + "px";
+        heart.style.fontSize =
+            (15 + Math.random() * 22) + "px";
 
         heart.style.color = "#e879a6";
 
@@ -682,6 +758,7 @@ function createCelebrationHearts() {
                     "px) rotate(360deg)",
 
                 opacity: 0
+
             }
 
         ], {
@@ -702,7 +779,7 @@ function createCelebrationHearts() {
 
 
 // ==========================================
-// 10. PHOTO LOADING CHECK
+// 11. PHOTO LOADING CHECK
 // ==========================================
 
 document.querySelectorAll(".polaroid img").forEach(function (img) {
@@ -723,7 +800,7 @@ document.querySelectorAll(".polaroid img").forEach(function (img) {
 
 
 // ==========================================
-// 11. RESTART WEBSITE
+// 12. RESTART WEBSITE
 // ==========================================
 
 if (restartButton) {
@@ -735,43 +812,42 @@ if (restartButton) {
         giftOpened = false;
 
         if (giftButton) {
+
             giftButton.classList.remove("open");
+
         }
 
-        // Reset balloon messages and balloons
+        // Clear floating balloon messages
 
         clearBalloonMessages();
 
+        // Reset balloon count
+
         poppedBalloons = 0;
+
+        // Reset each balloon
 
         balloons.forEach(function (balloon) {
 
             balloon.classList.remove("popped");
 
-            const item = balloonLabels.find(function (entry) {
-                return entry.balloon === balloon;
-            });
-
-            if (item && item.label) {
-
-                item.label.textContent = balloon.dataset.word;
-
-            }
-
         });
-
-        // Hide balloon next button
-
-        if (balloonNext) {
-            balloonNext.classList.add("hidden");
-        }
 
         // Reset balloon status
 
-        const balloonStatus = document.getElementById("balloonStatus");
-
         if (balloonStatus) {
-            balloonStatus.textContent = "0 / 4 balloons popped";
+
+            balloonStatus.textContent =
+                "0 / " + balloons.length + " balloons popped";
+
+        }
+
+        // Hide balloon Next Step
+
+        if (balloonNext) {
+
+            balloonNext.classList.add("hidden");
+
         }
 
         // Reset cake
@@ -779,19 +855,27 @@ if (restartButton) {
         cakeBlown = false;
 
         if (flame) {
+
             flame.classList.remove("out");
+
         }
 
         if (blowButton) {
+
             blowButton.classList.remove("hidden");
+
         }
 
         if (cakeResult) {
+
             cakeResult.classList.add("hidden");
+
         }
 
         if (cakeNext) {
+
             cakeNext.classList.add("hidden");
+
         }
 
         // Return to first screen
@@ -804,7 +888,7 @@ if (restartButton) {
 
 
 // ==========================================
-// 12. WEBSITE READY
+// 13. WEBSITE READY
 // ==========================================
 
 console.log("Gunjan Birthday Surprise Ready! ❤️");
