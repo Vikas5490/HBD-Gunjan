@@ -1,423 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>A Little Surprise for Gunjan ❤️</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe4ef" />
+  <title>A Little Surprise for Gunjan</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <div class="ambient-hearts" aria-hidden="true"></div>
+  <audio id="birthdayMusic" src="birthday.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="Music on or off">♫ <span>Music</span></button>
 
-    <!-- BACKGROUND ANIMATION -->
-    <div class="background-hearts" id="backgroundHearts"></div>
-
-    <!-- MUSIC -->
-    <audio id="birthdayMusic" loop preload="auto">
-        <source src="birthday.mp3" type="audio/mpeg">
-    </audio>
-
-    <button id="musicToggle" class="music-toggle">
-        ♫ <span>Music Off</span>
-    </button>
-
-
-    <!-- SCREEN 1: GIFT BOX -->
+  <main>
+    <!-- 1. Gift box -->
     <section class="screen active" id="giftScreen">
-
-        <div class="gift-content">
-
-            <p class="small-heading">A LITTLE SURPRISE FOR YOU</p>
-
-            <h1>Gunjan, ye tumhare liye hai ❤️</h1>
-
-            <p class="subtitle">
-                Ek chhota sa surprise... bas tumhare liye.
-            </p>
-
-            <div class="gift-area">
-
-                <button class="gift-button" id="openGift" aria-label="Open birthday gift">
-
-                    <div class="gift-shadow"></div>
-
-                    <div class="gift-box">
-
-                        <div class="gift-side"></div>
-
-                        <div class="gift-front-ribbon"></div>
-
-                        <div class="gift-lid">
-
-                            <div class="lid-ribbon"></div>
-
-                        </div>
-
-                        <div class="gift-bow">
-
-                            <div class="bow-left"></div>
-                            <div class="bow-right"></div>
-                            <div class="bow-center"></div>
-
-                        </div>
-
-                    </div>
-
-                </button>
-
-            </div>
-
-            <p class="gift-instruction">
-                Gift box par click karke open karo 🎁
-            </p>
-
-        </div>
-
+      <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+      <h1>Gunjan, ye tumhare liye hai <span>♡</span></h1>
+      <p class="subline">Ek chhota sa surprise… bas tumhare liye.</p>
+      <button class="gift-button" id="openGift" aria-label="Open birthday gift">
+        <span class="gift-bow"></span><span class="gift-lid"></span>
+        <span class="gift-box"><span class="gift-ribbon"></span></span>
+        <span class="gift-sparkle sparkle-one">✦</span><span class="gift-sparkle sparkle-two">♡</span>
+      </button>
+      <p class="hint">Gift box par click karke open karo</p>
     </section>
 
-
-    <!-- SCREEN 2: BIRTHDAY WISH -->
+    <!-- 2. Birthday wish -->
     <section class="screen" id="wishScreen">
-
-        <div class="section-content">
-
-            <p class="small-heading">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
-
-            <h1>Happy Birthday, Gunjan! ❤️🎂</h1>
-
-            <div class="message-card">
-
-                <p>
-                    Tumhare is special day par bas yahi wish hai ki
-                    tumhari life khushiyon se bhari rahe, tumhare
-                    chehre par hamesha smile rahe aur tumhe dher
-                    saara pyaar mile.
-                </p>
-
-                <p>
-                    Ye naya saal tumhari life mein khoobsurat pal,
-                    naye mauke aur woh sab kuch lekar aaye jo
-                    tumhara dil chahta hai.
-                </p>
-
-                <p>
-                    Hamesha aise hi muskurati raho, chamakti raho
-                    aur jaisi ho waisi hi wonderful bani raho!
-                </p>
-
-                <p>
-                    Aaj ka din sirf tumhare naam! 💗
-                </p>
-
-            </div>
-
-            <button class="next-button" data-next="balloonScreen">
-                Let's Go! 💗
-            </button>
-
-        </div>
-
+      <div class="section-icon">🎂</div>
+      <p class="eyebrow">TODAY IS YOUR DAY</p>
+      <h2>Happiest Birthday, <em>Gunjan!</em> ♡</h2>
+      <div class="message-card">
+        <p>Happy Birthday, Gunjan! ❤️🎂</p>
+        <p>Tumhare is special day par bas yahi wish hai ki tumhari life khushiyon se bhari rahe, tumhare chehre par hamesha smile rahe aur tumhe dher saara pyaar mile.</p>
+        <p>Ye naya saal tumhari life mein khoobsurat pal, naye mauke aur woh sab kuch lekar aaye jo tumhara dil chahta hai.</p>
+        <p>Hamesha aise hi muskurati raho, chamakti raho aur jaisi ho waisi hi wonderful bani raho!</p>
+        <p><strong>Aaj ka din sirf tumhare naam! 💗</strong></p>
+      </div>
+      <button class="next-btn" data-next="balloonScreen">Aage chalo <span>→</span></button>
     </section>
 
-
-    <!-- SCREEN 3: BALLOONS ONLY -->
+    <!-- 3. Balloons -->
     <section class="screen" id="balloonScreen">
-
-        <div class="balloon-container">
-
-            <div class="balloons">
-
-                <button class="balloon balloon-one" data-message="A LITTLE">
-                    <span class="balloon-message hidden">A LITTLE</span>
-                </button>
-
-                <button class="balloon balloon-two" data-message="SURPRISE">
-                    <span class="balloon-message hidden">SURPRISE</span>
-                </button>
-
-                <button class="balloon balloon-three" data-message="FOR">
-                    <span class="balloon-message hidden">FOR</span>
-                </button>
-
-                <button class="balloon balloon-four" data-message="YOU ♥">
-                    <span class="balloon-message hidden">YOU ♥</span>
-                </button>
-
-            </div>
-
-            <div id="balloonStatus" class="hidden"></div>
-
-            <button id="balloonNext" class="next-button hidden"
-                data-next="personalScreen">
-                Continue ❤️
-            </button>
-
-        </div>
-
+      <p class="eyebrow">POP THE BALLOONS</p>
+      <h2>Ek chhota sa surprise… <em>tumhare liye!</em></h2>
+      <p class="subline">Har balloon ko pop karo ♡</p>
+      <div class="balloon-row">
+        <button class="balloon balloon-pink" data-word="A LITTLE"><span>A LITTLE</span></button>
+        <button class="balloon balloon-lilac" data-word="SURPRISE"><span>SURPRISE</span></button>
+        <button class="balloon balloon-rose" data-word="FOR"><span>FOR</span></button>
+        <button class="balloon balloon-peach" data-word="YOU ♥"><span>YOU ♥</span></button>
+      </div>
+      <p class="balloon-status" id="balloonStatus">0 / 4 balloons popped</p>
+      <button class="next-btn hidden" id="balloonNext" data-next="personalScreen">Surprise dekho <span>→</span></button>
     </section>
 
-
-    <!-- SCREEN 4: PERSONAL NOTE -->
+    <!-- 4. Personal note -->
     <section class="screen" id="personalScreen">
-
-        <div class="section-content">
-
-            <p class="small-heading">A LITTLE NOTE FROM MY SIDE</p>
-
-            <h1>Tumhe pata hai, Gunjan? 💗</h1>
-
-            <div class="message-card">
-
-                <p>
-                    Main tumhare birthday ke liye kuch special karna
-                    chahta tha. Kaafi socha ki aisa kya karun jisse
-                    tumhara ye din thoda aur yaadgaar ban jaaye.
-                </p>
-
-                <p>
-                    Phir socha, kyun na is baar kuch alag kiya jaaye?
-                </p>
-
-                <p>
-                    Toh maine ye chhoti si website banwayi,
-                    specially tumhare liye!
-                </p>
-
-                <p>
-                    Ho sakta hai ye ek chhota sa surprise ho,
-                    lekin iske peeche maine kaafi socha hai.
-                </p>
-
-                <p>
-                    Bas umeed hai tumhe ye pasand aayegi aur
-                    tumhare chehre par ek badi si smile le aayegi. ❤️
-                </p>
-
-            </div>
-
-            <button class="next-button" data-next="photosScreen">
-                Aage Dekho ❤️
-            </button>
-
-        </div>
-
+      <div class="section-icon">💌</div>
+      <p class="eyebrow">MADE WITH A LITTLE LOVE</p>
+      <h2>Sirf tumhare liye, <em>Gunjan</em></h2>
+      <div class="message-card">
+        <p>Tumhe pata hai, Gunjan?</p>
+        <p>Main tumhare birthday ke liye kuch special karna chahta tha. Kaafi socha ki aisa kya karun jisse tumhara ye din thoda aur yaadgaar ban jaaye.</p>
+        <p>Phir socha, kyun na is baar kuch alag kiya jaaye?</p>
+        <p>Toh maine ye chhoti si website banwayi, specially tumhare liye!</p>
+        <p>Ho sakta hai ye ek chhota sa surprise ho, lekin iske peeche maine kaafi socha hai.</p>
+        <p>Bas umeed hai tumhe ye pasand aayegi aur tumhare chehre par ek badi si smile le aayegi. ❤️</p>
+      </div>
+      <button class="next-btn" data-next="photosScreen">Aage chalo <span>→</span></button>
     </section>
 
-
-    <!-- SCREEN 5: PHOTO MEMORIES -->
+    <!-- 5. Photos -->
     <section class="screen" id="photosScreen">
-
-        <div class="section-content">
-
-            <p class="small-heading">SOME BEAUTIFUL MEMORIES</p>
-
-            <h1>Little Moments, Big Smiles 💗</h1>
-
-            <div class="photo-gallery">
-
-                <div class="polaroid">
-                    <img src="photo1.jpg" alt="Memory 1">
-                </div>
-
-                <div class="polaroid">
-                    <img src="photo2.jpg" alt="Memory 2">
-                </div>
-
-                <div class="polaroid">
-                    <img src="photo3.jpg" alt="Memory 3">
-                </div>
-
-                <div class="polaroid">
-                    <img src="photo4.jpg" alt="Memory 4">
-                </div>
-
-            </div>
-
-            <button class="next-button" data-next="admireScreen">
-                One More Thing ❤️
-            </button>
-
-        </div>
-
+      <p class="eyebrow">LITTLE MEMORIES, BIG SMILES</p>
+      <h2>Tumhare kuch <em>khoobsurat pal</em> ♡</h2>
+      <p class="subline">Kuch yaadein jo hamesha special rahengi.</p>
+      <div class="photo-string">
+        <figure class="polaroid tilt-left"><img src="photo1.jpg" alt="Gunjan memory 1"><figcaption>Beautiful moment ♡</figcaption></figure>
+        <figure class="polaroid tilt-right"><img src="photo2.jpg" alt="Gunjan memory 2"><figcaption>Little happiness ✨</figcaption></figure>
+        <figure class="polaroid tilt-left"><img src="photo3.jpg" alt="Gunjan memory 3"><figcaption>Sweet memory ♡</figcaption></figure>
+        <figure class="polaroid tilt-right"><img src="photo4.jpg" alt="Gunjan memory 4"><figcaption>Keep smiling 💗</figcaption></figure>
+      </div>
+      <button class="next-btn" data-next="admireScreen">Ek aur baat <span>→</span></button>
     </section>
 
-
-    <!-- SCREEN 6: WHAT I ADMIRE -->
+    <!-- 6. What I admire -->
     <section class="screen" id="admireScreen">
-
-        <div class="section-content">
-
-            <p class="small-heading">A FEW THINGS I ADMIRE ABOUT YOU</p>
-
-            <h1>You're Truly Special! 💗</h1>
-
-            <div class="message-card">
-
-                <h2>🌷 Tumhari Strength</h2>
-
-                <p>
-                    Tum jis tarah sab kuch manage karti ho,
-                    apni responsibilities sambhalti ho aur ghar
-                    ka saara load bhi khud handle karti ho,
-                    woh kaabil-e-taareef hai.
-                </p>
-
-                <p>
-                    Tum itna sab kuch khud sambhal leti ho,
-                    and honestly mujhe tumhari ye baat bahut
-                    achi lagti hai.
-                </p>
-
-                <p>
-                    Kabhi mat bhoolna ki tum kitni strong aur
-                    capable ho. Hamesha aisi hi rehna! 💗
-                </p>
-
-
-                <h2>✨ Your Dreams & Wishes</h2>
-
-                <p>
-                    Main dil se wish karta hoon ki tumne jo bhi
-                    sapne dekhe hain aur jo bhi wishes ki hain,
-                    woh sab poori hon.
-                </p>
-
-                <p>
-                    Jo kuch bhi tum achieve karna chahti ho,
-                    tumhe woh sab mile. Life tumhe dher saari
-                    khushiyan, success aur muskurane ki wajah de.
-                </p>
-
-                <p>
-                    Sapne dekhna kabhi mat chhodna.
-                    Tumhare best days abhi aane baaki hain! ❤️
-                </p>
-
-            </div>
-
-            <button class="next-button" data-next="cakeScreen">
-                Let's Celebrate! 🎂
-            </button>
-
-        </div>
-
+      <p class="eyebrow">A FEW THINGS I ADMIRE</p>
+      <h2>Tumhari kuch baatein jo mujhe <em>achi lagti hain</em></h2>
+      <article class="feature-card">
+        <div class="feature-icon">🌷</div>
+        <h3>Tumhari strength</h3>
+        <p>Ek baat jo mujhe tumhari sach mein bahut achi lagti hai, woh hai tumhari strength. Tum jis tarah sab kuch manage karti ho, apni responsibilities sambhalti ho aur ghar ka saara load bhi khud handle karti ho, woh kaabil-e-taareef hai.</p>
+        <p>Tum itna sab kuch khud sambhal leti ho, aur honestly mujhe tumhari ye baat bahut achi lagti hai. Kabhi mat bhoolna ki tum kitni strong aur capable ho. Hamesha aisi hi rehna! 💗</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>Tumhare sapne aur wishes</h3>
+        <p>Main dil se wish karta hoon ki tumne jo bhi sapne dekhe hain aur jo bhi wishes ki hain, woh sab poori hon.</p>
+        <p>Jo kuch bhi tum achieve karna chahti ho, tumhe woh sab mile. Life tumhe dher saari khushiyan, success aur muskurane ki wajah de. Sapne dekhna kabhi mat chhodna. Tumhare best days abhi aane baaki hain! ❤️</p>
+      </article>
+      <button class="next-btn" data-next="cakeScreen">Cake time! <span>→</span></button>
     </section>
 
-
-    <!-- SCREEN 7: BIRTHDAY CAKE -->
+    <!-- 7. Cake -->
     <section class="screen" id="cakeScreen">
-
-        <div class="section-content">
-
-            <p class="small-heading">MAKE A WISH</p>
-
-            <h1>It's Cake Time! 🎂</h1>
-
-            <div class="cake-container">
-
-                <div class="cake">
-
-                    <div class="candle">
-
-                        <div class="flame" id="flame"></div>
-
-                    </div>
-
-                    <div class="cake-top"></div>
-
-                    <div class="cake-middle"></div>
-
-                    <div class="cake-bottom"></div>
-
-                </div>
-
-            </div>
-
-            <p class="subtitle">
-                Close your eyes, make a wish and blow the candle! 💗
-            </p>
-
-            <button id="blowCandle" class="next-button">
-                Blow the Candle 🕯️
-            </button>
-
-            <h2 id="cakeResult" class="hidden">
-                Yayyy! Tumhari har wish poori ho! ❤️✨
-            </h2>
-
-            <button id="cakeNext" class="next-button hidden"
-                data-next="finalScreen">
-                One Last Surprise ❤️
-            </button>
-
-        </div>
-
+      <p class="eyebrow">MAKE A WISH</p>
+      <h2>Chalo, ab cake cut karte hain! <em>🎂</em></h2>
+      <p class="subline">Aankhein band karo, ek wish maango aur candle blow karo.</p>
+      <div class="cake-wrap">
+        <div class="flame" id="flame"></div>
+        <div class="candle"></div>
+        <div class="cake-top"></div><div class="cake"><span class="icing">♡　♡　♡</span></div>
+        <div class="cake-plate"></div>
+      </div>
+      <button class="next-btn" id="blowCandle">Candle blow karo 🕯️</button>
+      <p class="cake-result hidden" id="cakeResult">Yayyy! Tumhari har wish poori ho! ❤️✨</p>
+      <button class="next-btn hidden" id="cakeNext" data-next="finalScreen">Last message <span>→</span></button>
     </section>
 
-
-    <!-- SCREEN 8: FINAL MESSAGE -->
+    <!-- 8. Final -->
     <section class="screen" id="finalScreen">
-
-        <div class="section-content">
-
-            <p class="small-heading">BEFORE YOU GO...</p>
-
-            <h1>Once Again, Happy Birthday! ❤️</h1>
-
-            <div class="message-card">
-
-                <p>
-                    Main sach mein sorry hoon ki tumhare special
-                    day par tumhare saath celebrate karne nahi aa paaya.
-                </p>
-
-                <p>
-                    Abhi work load thoda zyada hai, especially
-                    saal ki starting mein, isliye unfortunately
-                    aa nahi paaya.
-                </p>
-
-                <p>
-                    Lekin koi nahi! Mera dost tumhare saath hai,
-                    toh apna din full enjoy karna. Koi masti miss mat karna!
-                </p>
-
-                <p>
-                    Umeed hai tumhe ye gift pasand aaya hoga.
-                    Maine kaafi socha ki tumhe kya gift doon,
-                    aur phir ye chhota sa surprise decide kiya.
-                </p>
-
-                <p>
-                    Bas umeed hai ki isse tumhare chehre par
-                    smile aayi hogi. ❤️
-                </p>
-
-                <p>
-                    Ek baar phir, Happiest Birthday, Gunjan! 🎂
-                </p>
-
-                <h2>PARTY ABHI PENDING HAI! 😂</h2>
-
-                <p>Yaad se de dena! 😉</p>
-
-            </div>
-
-            <button id="restart" class="next-button">
-                Relive The Surprise 💗
-            </button>
-
-        </div>
-
+      <div class="section-icon">💗</div>
+      <p class="eyebrow">ONE LAST THING</p>
+      <h2>Ek aakhri baat, <em>Gunjan!</em></h2>
+      <div class="message-card">
+        <p>Main sach mein sorry hoon ki tumhare special day par tumhare saath celebrate karne nahi aa paaya.</p>
+        <p>Abhi work load thoda zyada hai, especially saal ki starting mein, isliye unfortunately aa nahi paaya.</p>
+        <p>Lekin koi nahi! Mera dost tumhare saath hai, toh apna din full enjoy karna. Koi masti miss mat karna!</p>
+        <p>Umeed hai tumhe ye gift pasand aaya hoga. Maine kaafi socha ki tumhe kya gift doon, aur phir ye chhota sa surprise decide kiya.</p>
+        <p>Bas umeed hai ki isse tumhare chehre par smile aayi hogi. ❤️</p>
+        <p><strong>Ek baar phir, Happiest Birthday, Gunjan! 🎂</strong></p>
+        <p class="party-line">Aur haan… PARTY ABHI PENDING HAI! 😂</p>
+        <p>Yaad se de dena! 😉</p>
+      </div>
+      <div class="end-heart">♡</div>
+      <button class="restart-btn" id="restart">Dobara dekho ↻</button>
     </section>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
-
+  </main>
+  <script src="script.js"></script>
 </body>
-
 </html>
