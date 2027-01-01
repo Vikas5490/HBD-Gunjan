@@ -1,162 +1,106 @@
 // ==========================================
-// GUNJAN BIRTHDAY SURPRISE WEBSITE
-// FINAL JAVASCRIPT
+// GUNJAN BIRTHDAY SURPRISE - FIXED JAVASCRIPT
 // ==========================================
 
-
-// 1. GET WEBSITE ELEMENTS
-
 const screens = document.querySelectorAll(".screen");
-
 const music = document.getElementById("birthdayMusic");
-
 const musicToggle = document.getElementById("musicToggle");
-
 const giftButton = document.getElementById("openGift");
 
 
-// ==========================================
-// 2. MUSIC SYSTEM
-// ==========================================
+// 1. MUSIC SYSTEM
 
 let musicPlaying = false;
 
-
-// Start music
-
 async function startMusic() {
+    if (!music) return;
 
     try {
-
         await music.play();
-
         musicPlaying = true;
 
-        musicToggle.innerHTML = "♫ <span>Music On</span>";
-
-    }
-
-    catch (error) {
-
+        if (musicToggle) {
+            musicToggle.innerHTML = "♫ <span>Music On</span>";
+        }
+    } catch (error) {
         console.log("Music could not start:", error);
 
-        musicToggle.innerHTML = "♫ <span>Tap for Music</span>";
-
+        if (musicToggle) {
+            musicToggle.innerHTML = "♫ <span>Tap for Music</span>";
+        }
     }
-
 }
-
-
-// Stop music
 
 function stopMusic() {
+    if (!music) return;
 
     music.pause();
-
     musicPlaying = false;
 
-    musicToggle.innerHTML = "♫ <span>Music Off</span>";
+    if (musicToggle) {
+        musicToggle.innerHTML = "♫ <span>Music Off</span>";
+    }
+}
 
+if (musicToggle) {
+    musicToggle.addEventListener("click", function () {
+        if (music && music.paused) {
+            startMusic();
+        } else {
+            stopMusic();
+        }
+    });
 }
 
 
-// Music button
-
-musicToggle.addEventListener("click", async () => {
-
-    if (music.paused) {
-
-        await startMusic();
-
-    }
-
-    else {
-
-        stopMusic();
-
-    }
-
-});
-
-
-// ==========================================
-// 3. FIRST WEBSITE CLICK
-// ==========================================
+// 2. GIFT OPENING
 
 let giftOpened = false;
 
-giftButton.addEventListener("click", async () => {
+if (giftButton) {
+    giftButton.addEventListener("click", function () {
 
-    if (giftOpened) return;
+        if (giftOpened) return;
 
-    giftOpened = true;
+        giftOpened = true;
 
+        startMusic();
 
-    // Start music immediately after user interaction
+        giftButton.classList.add("open");
 
-    startMusic();
+        createSparkles();
 
-
-    // Open gift box
-
-    giftButton.classList.add("open");
-
-
-    // Create opening sparkles
-
-    createSparkles();
-
-
-    // Show birthday message after animation
-
-    setTimeout(() => {
-
-        showScreen("wishScreen");
-
-    }, 1400);
-
-});
-
-
-// ==========================================
-// 4. SCREEN NAVIGATION
-// ==========================================
-
-function showScreen(screenId) {
-
-    screens.forEach(screen => {
-
-        screen.classList.remove("active");
+        setTimeout(function () {
+            showScreen("wishScreen");
+        }, 1400);
 
     });
-
-
-    const nextScreen = document.getElementById(screenId);
-
-
-    if (nextScreen) {
-
-        nextScreen.classList.add("active");
-
-    }
-
-
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-    });
-
 }
 
 
-// All Next buttons
+// 3. SCREEN NAVIGATION
 
-document.querySelectorAll("[data-next]").forEach(button => {
+function showScreen(screenId) {
 
-    button.addEventListener("click", () => {
+    screens.forEach(function (screen) {
+        screen.classList.remove("active");
+    });
+
+    const nextScreen = document.getElementById(screenId);
+
+    if (nextScreen) {
+        nextScreen.classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+document.querySelectorAll("[data-next]").forEach(function (button) {
+
+    button.addEventListener("click", function () {
 
         const target = button.getAttribute("data-next");
 
@@ -167,14 +111,11 @@ document.querySelectorAll("[data-next]").forEach(button => {
 });
 
 
-// ==========================================
-// 5. GIFT OPENING SPARKLES
-// ==========================================
+// 4. GIFT SPARKLES
 
 function createSparkles() {
 
     const symbols = ["✦", "♡", "✨", "♥"];
-
 
     for (let i = 0; i < 18; i++) {
 
@@ -183,117 +124,76 @@ function createSparkles() {
         sparkle.textContent =
             symbols[Math.floor(Math.random() * symbols.length)];
 
-
         sparkle.style.position = "fixed";
-
         sparkle.style.left = "50%";
-
         sparkle.style.top = "50%";
-
         sparkle.style.zIndex = "100";
-
         sparkle.style.pointerEvents = "none";
-
         sparkle.style.color = "#e879a6";
-
         sparkle.style.fontSize = "20px";
-
 
         document.body.appendChild(sparkle);
 
-
         const angle = Math.random() * Math.PI * 2;
-
         const distance = 70 + Math.random() * 140;
 
+        requestAnimationFrame(function () {
 
-        requestAnimationFrame(() => {
+            sparkle.style.transition = "all 1.2s ease-out";
 
-            sparkle.style.transition =
-                "all 1.2s ease-out";
-
-            sparkle.style.transform = `
-                translate(
-                    ${Math.cos(angle) * distance}px,
-                    ${Math.sin(angle) * distance}px
-                )
-            `;
+            sparkle.style.transform =
+                "translate(" +
+                (Math.cos(angle) * distance) + "px, " +
+                (Math.sin(angle) * distance) + "px)";
 
             sparkle.style.opacity = "0";
 
         });
 
-
-        setTimeout(() => {
-
+        setTimeout(function () {
             sparkle.remove();
-
         }, 1300);
 
     }
-
 }
 
 
-// ==========================================
-// 6. FOUR BALLOONS
-// ==========================================
+// 5. BALLOONS
 
 const balloons = document.querySelectorAll(".balloon");
-
 const balloonStatus = document.getElementById("balloonStatus");
-
 const balloonNext = document.getElementById("balloonNext");
-
 
 let poppedBalloons = 0;
 
+balloons.forEach(function (balloon) {
 
-balloons.forEach(balloon => {
+    balloon.addEventListener("click", function () {
 
-    balloon.addEventListener("click", () => {
-
-
-        // Already popped?
-
-        if (balloon.classList.contains("popped")) {
-
-            return;
-
-        }
-
-
-        // Pop balloon
+        if (balloon.classList.contains("popped")) return;
 
         balloon.classList.add("popped");
 
-
         poppedBalloons++;
 
-
-        // Update counter
-
-        balloonStatus.textContent =
-            `${poppedBalloons} / 4 balloons popped`;
-
-
-        // Small pop sound-like visual effect
+        if (balloonStatus) {
+            balloonStatus.textContent =
+                poppedBalloons + " / 4 balloons popped";
+        }
 
         createBalloonSparkle(balloon);
 
-
-        // All balloons popped
-
         if (poppedBalloons === 4) {
 
-            balloonStatus.textContent =
-                "A LITTLE SURPRISE FOR YOU! ♥";
+            if (balloonStatus) {
+                balloonStatus.textContent =
+                    "A LITTLE SURPRISE FOR YOU! ♥";
+            }
 
-
-            setTimeout(() => {
-
-                balloonNext.classList.remove("hidden");
-
+            setTimeout(function () {
+                if (balloonNext) {
+                    balloonNext.classList.remove("hidden");
+                }
             }, 450);
 
         }
@@ -303,162 +203,122 @@ balloons.forEach(balloon => {
 });
 
 
-// Balloon sparkle effect
+// BALLOON SPARKLES
 
 function createBalloonSparkle(balloon) {
 
     const rect = balloon.getBoundingClientRect();
-
 
     for (let i = 0; i < 8; i++) {
 
         const sparkle = document.createElement("span");
 
         sparkle.textContent = "✦";
-
         sparkle.style.position = "fixed";
-
-        sparkle.style.left =
-            rect.left + rect.width / 2 + "px";
-
-        sparkle.style.top =
-            rect.top + rect.height / 2 + "px";
-
+        sparkle.style.left = (rect.left + rect.width / 2) + "px";
+        sparkle.style.top = (rect.top + rect.height / 2) + "px";
         sparkle.style.color = "#e879a6";
-
         sparkle.style.zIndex = "100";
-
         sparkle.style.pointerEvents = "none";
-
 
         document.body.appendChild(sparkle);
 
+        const moveX = (Math.random() - 0.5) * 100;
+        const moveY = (Math.random() - 0.5) * 100;
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(function () {
 
             sparkle.style.transition = "all .6s ease";
 
-            sparkle.style.transform = `
-                translate(
-                    ${(Math.random() - .5) * 100}px,
-                    ${(Math.random() - .5) * 100}px
-                )
-            `;
+            sparkle.style.transform =
+                "translate(" + moveX + "px, " + moveY + "px)";
 
             sparkle.style.opacity = "0";
 
         });
 
-
-        setTimeout(() => sparkle.remove(), 700);
+        setTimeout(function () {
+            sparkle.remove();
+        }, 700);
 
     }
 
 }
 
 
-// ==========================================
-// 7. BIRTHDAY CAKE CANDLE
-// ==========================================
+// 6. CAKE CANDLE
 
 const blowButton = document.getElementById("blowCandle");
-
 const flame = document.getElementById("flame");
-
 const cakeResult = document.getElementById("cakeResult");
-
 const cakeNext = document.getElementById("cakeNext");
 
+if (blowButton) {
 
-blowButton.addEventListener("click", () => {
+    blowButton.addEventListener("click", function () {
 
+        if (flame) {
+            flame.classList.add("out");
+        }
 
-    // Candle goes off
+        blowButton.classList.add("hidden");
 
-    flame.classList.add("out");
+        if (cakeResult) {
+            cakeResult.classList.remove("hidden");
+        }
 
+        if (cakeNext) {
+            cakeNext.classList.remove("hidden");
+        }
 
-    // Hide button
+        createCelebration();
 
-    blowButton.classList.add("hidden");
+    });
 
-
-    // Show wish message
-
-    cakeResult.classList.remove("hidden");
-
-
-    // Show next button
-
-    cakeNext.classList.remove("hidden");
-
-
-    // Celebration
-
-    createCelebration();
-
-});
+}
 
 
-// ==========================================
-// 8. HEARTS AND CONFETTI
-// ==========================================
+// 7. CELEBRATION
 
 function createCelebration() {
 
     const symbols = ["♡", "♥", "✦", "✨", "💗"];
 
-
     for (let i = 0; i < 35; i++) {
 
         const element = document.createElement("span");
 
-
         element.textContent =
             symbols[Math.floor(Math.random() * symbols.length)];
 
-
         element.style.position = "fixed";
-
-        element.style.left =
-            Math.random() * 100 + "vw";
-
+        element.style.left = (Math.random() * 100) + "vw";
         element.style.top = "-30px";
-
         element.style.zIndex = "100";
-
         element.style.pointerEvents = "none";
-
         element.style.color = "#e879a6";
-
-        element.style.fontSize =
-            (15 + Math.random() * 20) + "px";
-
+        element.style.fontSize = (15 + Math.random() * 20) + "px";
 
         document.body.appendChild(element);
 
+        const duration = 2 + Math.random() * 2;
+        const rotation = Math.random() * 360;
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(function () {
 
             element.style.transition =
-                `transform ${2 + Math.random() * 2}s ease-in,
-                 opacity 3s ease-in`;
+                "transform " + duration + "s ease-in, opacity 3s ease-in";
 
-
-            element.style.transform = `
-                translateY(${window.innerHeight + 100}px)
-                rotate(${Math.random() * 360}deg)
-            `;
+            element.style.transform =
+                "translateY(" + (window.innerHeight + 100) + "px) rotate(" +
+                rotation + "deg)";
 
             element.style.opacity = "0";
 
         });
 
-
-        setTimeout(() => {
-
+        setTimeout(function () {
             element.remove();
-
         }, 4000);
 
     }
@@ -466,67 +326,57 @@ function createCelebration() {
 }
 
 
-// ==========================================
-// 9. RESTART WEBSITE
-// ==========================================
+// 8. RESTART WEBSITE
 
 const restartButton = document.getElementById("restart");
 
+if (restartButton) {
 
-restartButton.addEventListener("click", () => {
+    restartButton.addEventListener("click", function () {
 
+        giftOpened = false;
 
-    // Reset gift
+        if (giftButton) {
+            giftButton.classList.remove("open");
+        }
 
-    giftOpened = false;
+        poppedBalloons = 0;
 
-    giftButton.classList.remove("open");
+        balloons.forEach(function (balloon) {
+            balloon.classList.remove("popped");
+        });
 
+        if (balloonStatus) {
+            balloonStatus.textContent = "0 / 4 balloons popped";
+        }
 
-    // Reset balloons
+        if (balloonNext) {
+            balloonNext.classList.add("hidden");
+        }
 
-    poppedBalloons = 0;
+        if (flame) {
+            flame.classList.remove("out");
+        }
 
+        if (blowButton) {
+            blowButton.classList.remove("hidden");
+        }
 
-    balloons.forEach(balloon => {
+        if (cakeResult) {
+            cakeResult.classList.add("hidden");
+        }
 
-        balloon.classList.remove("popped");
+        if (cakeNext) {
+            cakeNext.classList.add("hidden");
+        }
+
+        showScreen("giftScreen");
 
     });
 
-
-    balloonStatus.textContent =
-        "0 / 4 balloons popped";
+}
 
 
-    balloonNext.classList.add("hidden");
+// 9. WEBSITE READY
 
-
-    // Reset cake
-
-    flame.classList.remove("out");
-
-    blowButton.classList.remove("hidden");
-
-    cakeResult.classList.add("hidden");
-
-    cakeNext.classList.add("hidden");
-
-
-    // Go back to first screen
-
-    showScreen("giftScreen");
-
-
-    // Music continues playing
-
-});
-
-
-// ==========================================
-// 10. WEBSITE READY
-// ==========================================
-
-console.log(
-    "Gunjan Birthday Surprise Website Ready! ❤️"
-);
+console.log("Gunjan Birthday Surprise Website Ready! ❤️");
