@@ -1,11 +1,10 @@
-```javascript
-// ======================================
+// ==========================================
 // GUNJAN BIRTHDAY SURPRISE WEBSITE
-// Main JavaScript
-// ======================================
+// FINAL JAVASCRIPT
+// ==========================================
 
 
-// 1. SELECT ALL SCREENS
+// 1. GET WEBSITE ELEMENTS
 
 const screens = document.querySelectorAll(".screen");
 
@@ -13,10 +12,115 @@ const music = document.getElementById("birthdayMusic");
 
 const musicToggle = document.getElementById("musicToggle");
 
+const giftButton = document.getElementById("openGift");
 
-// ======================================
-// 2. SCREEN NAVIGATION
-// ======================================
+
+// ==========================================
+// 2. MUSIC SYSTEM
+// ==========================================
+
+let musicPlaying = false;
+
+
+// Start music
+
+async function startMusic() {
+
+    try {
+
+        await music.play();
+
+        musicPlaying = true;
+
+        musicToggle.innerHTML = "♫ <span>Music On</span>";
+
+    }
+
+    catch (error) {
+
+        console.log("Music could not start:", error);
+
+        musicToggle.innerHTML = "♫ <span>Tap for Music</span>";
+
+    }
+
+}
+
+
+// Stop music
+
+function stopMusic() {
+
+    music.pause();
+
+    musicPlaying = false;
+
+    musicToggle.innerHTML = "♫ <span>Music Off</span>";
+
+}
+
+
+// Music button
+
+musicToggle.addEventListener("click", async () => {
+
+    if (music.paused) {
+
+        await startMusic();
+
+    }
+
+    else {
+
+        stopMusic();
+
+    }
+
+});
+
+
+// ==========================================
+// 3. FIRST WEBSITE CLICK
+// ==========================================
+
+let giftOpened = false;
+
+giftButton.addEventListener("click", async () => {
+
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+
+    // Start music immediately after user interaction
+
+    startMusic();
+
+
+    // Open gift box
+
+    giftButton.classList.add("open");
+
+
+    // Create opening sparkles
+
+    createSparkles();
+
+
+    // Show birthday message after animation
+
+    setTimeout(() => {
+
+        showScreen("wishScreen");
+
+    }, 1400);
+
+});
+
+
+// ==========================================
+// 4. SCREEN NAVIGATION
+// ==========================================
 
 function showScreen(screenId) {
 
@@ -26,13 +130,16 @@ function showScreen(screenId) {
 
     });
 
+
     const nextScreen = document.getElementById(screenId);
+
 
     if (nextScreen) {
 
         nextScreen.classList.add("active");
 
     }
+
 
     window.scrollTo({
 
@@ -45,99 +152,99 @@ function showScreen(screenId) {
 }
 
 
-// ======================================
-// 3. BACKGROUND MUSIC
-// ======================================
-
-function startMusic() {
-
-    music.play()
-
-        .then(() => {
-
-            musicToggle.innerHTML = "♫ Music On";
-
-        })
-
-        .catch(() => {
-
-            musicToggle.innerHTML = "♫ Tap for Music";
-
-        });
-
-}
-
-
-// Music ON / OFF button
-
-musicToggle.addEventListener("click", () => {
-
-    if (music.paused) {
-
-        startMusic();
-
-    } else {
-
-        music.pause();
-
-        musicToggle.innerHTML = "♫ Music Off";
-
-    }
-
-});
-
-
-// ======================================
-// 4. GIFT BOX OPEN ANIMATION
-// ======================================
-
-const giftButton = document.getElementById("openGift");
-
-giftButton.addEventListener("click", () => {
-
-    giftButton.classList.add("open");
-
-    // Start birthday music
-
-    startMusic();
-
-    // Open next screen after gift animation
-
-    setTimeout(() => {
-
-        showScreen("wishScreen");
-
-    }, 950);
-
-});
-
-
-// ======================================
-// 5. NEXT BUTTON NAVIGATION
-// ======================================
+// All Next buttons
 
 document.querySelectorAll("[data-next]").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        const targetScreen = button.getAttribute("data-next");
+        const target = button.getAttribute("data-next");
 
-        showScreen(targetScreen);
+        showScreen(target);
 
     });
 
 });
 
 
-// ======================================
-// 6. FOUR BALLOON POP ANIMATION
-// ======================================
+// ==========================================
+// 5. GIFT OPENING SPARKLES
+// ==========================================
+
+function createSparkles() {
+
+    const symbols = ["✦", "♡", "✨", "♥"];
+
+
+    for (let i = 0; i < 18; i++) {
+
+        const sparkle = document.createElement("span");
+
+        sparkle.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+
+        sparkle.style.position = "fixed";
+
+        sparkle.style.left = "50%";
+
+        sparkle.style.top = "50%";
+
+        sparkle.style.zIndex = "100";
+
+        sparkle.style.pointerEvents = "none";
+
+        sparkle.style.color = "#e879a6";
+
+        sparkle.style.fontSize = "20px";
+
+
+        document.body.appendChild(sparkle);
+
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const distance = 70 + Math.random() * 140;
+
+
+        requestAnimationFrame(() => {
+
+            sparkle.style.transition =
+                "all 1.2s ease-out";
+
+            sparkle.style.transform = `
+                translate(
+                    ${Math.cos(angle) * distance}px,
+                    ${Math.sin(angle) * distance}px
+                )
+            `;
+
+            sparkle.style.opacity = "0";
+
+        });
+
+
+        setTimeout(() => {
+
+            sparkle.remove();
+
+        }, 1300);
+
+    }
+
+}
+
+
+// ==========================================
+// 6. FOUR BALLOONS
+// ==========================================
 
 const balloons = document.querySelectorAll(".balloon");
 
-const balloonStatus = document.querySelector(".balloon-status");
+const balloonStatus = document.getElementById("balloonStatus");
 
 const balloonNext = document.getElementById("balloonNext");
+
 
 let poppedBalloons = 0;
 
@@ -146,7 +253,8 @@ balloons.forEach(balloon => {
 
     balloon.addEventListener("click", () => {
 
-        // Prevent double clicking
+
+        // Already popped?
 
         if (balloon.classList.contains("popped")) {
 
@@ -154,9 +262,11 @@ balloons.forEach(balloon => {
 
         }
 
-        // Pop animation
+
+        // Pop balloon
 
         balloon.classList.add("popped");
+
 
         poppedBalloons++;
 
@@ -167,6 +277,11 @@ balloons.forEach(balloon => {
             `${poppedBalloons} / 4 balloons popped`;
 
 
+        // Small pop sound-like visual effect
+
+        createBalloonSparkle(balloon);
+
+
         // All balloons popped
 
         if (poppedBalloons === 4) {
@@ -174,7 +289,12 @@ balloons.forEach(balloon => {
             balloonStatus.textContent =
                 "A LITTLE SURPRISE FOR YOU! ♥";
 
-            balloonNext.classList.remove("hidden");
+
+            setTimeout(() => {
+
+                balloonNext.classList.remove("hidden");
+
+            }, 450);
 
         }
 
@@ -183,9 +303,63 @@ balloons.forEach(balloon => {
 });
 
 
-// ======================================
-// 7. BLOW THE BIRTHDAY CANDLE
-// ======================================
+// Balloon sparkle effect
+
+function createBalloonSparkle(balloon) {
+
+    const rect = balloon.getBoundingClientRect();
+
+
+    for (let i = 0; i < 8; i++) {
+
+        const sparkle = document.createElement("span");
+
+        sparkle.textContent = "✦";
+
+        sparkle.style.position = "fixed";
+
+        sparkle.style.left =
+            rect.left + rect.width / 2 + "px";
+
+        sparkle.style.top =
+            rect.top + rect.height / 2 + "px";
+
+        sparkle.style.color = "#e879a6";
+
+        sparkle.style.zIndex = "100";
+
+        sparkle.style.pointerEvents = "none";
+
+
+        document.body.appendChild(sparkle);
+
+
+        requestAnimationFrame(() => {
+
+            sparkle.style.transition = "all .6s ease";
+
+            sparkle.style.transform = `
+                translate(
+                    ${(Math.random() - .5) * 100}px,
+                    ${(Math.random() - .5) * 100}px
+                )
+            `;
+
+            sparkle.style.opacity = "0";
+
+        });
+
+
+        setTimeout(() => sparkle.remove(), 700);
+
+    }
+
+}
+
+
+// ==========================================
+// 7. BIRTHDAY CAKE CANDLE
+// ==========================================
 
 const blowButton = document.getElementById("blowCandle");
 
@@ -198,17 +372,18 @@ const cakeNext = document.getElementById("cakeNext");
 
 blowButton.addEventListener("click", () => {
 
-    // Extinguish candle
+
+    // Candle goes off
 
     flame.classList.add("out");
 
 
-    // Hide blow button
+    // Hide button
 
     blowButton.classList.add("hidden");
 
 
-    // Show birthday wish
+    // Show wish message
 
     cakeResult.classList.remove("hidden");
 
@@ -218,90 +393,100 @@ blowButton.addEventListener("click", () => {
     cakeNext.classList.remove("hidden");
 
 
-    // Start heart celebration
+    // Celebration
 
-    confettiHearts();
+    createCelebration();
 
 });
 
 
-// ======================================
-// 8. HEARTS AND CONFETTI ANIMATION
-// ======================================
+// ==========================================
+// 8. HEARTS AND CONFETTI
+// ==========================================
 
-function confettiHearts() {
+function createCelebration() {
 
-    const symbols = ["♡", "♥", "✦", "✨"];
-
-    for (let i = 0; i < 24; i++) {
-
-        const heart = document.createElement("span");
-
-        heart.textContent =
-            symbols[i % symbols.length];
+    const symbols = ["♡", "♥", "✦", "✨", "💗"];
 
 
-        heart.style.position = "fixed";
+    for (let i = 0; i < 35; i++) {
 
-        heart.style.zIndex = "10";
+        const element = document.createElement("span");
 
-        heart.style.left =
+
+        element.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+
+        element.style.position = "fixed";
+
+        element.style.left =
             Math.random() * 100 + "vw";
 
-        heart.style.top = "-25px";
+        element.style.top = "-30px";
 
-        heart.style.color = "#e879a6";
+        element.style.zIndex = "100";
 
-        heart.style.fontSize =
-            (14 + Math.random() * 18) + "px";
+        element.style.pointerEvents = "none";
 
-        heart.style.pointerEvents = "none";
+        element.style.color = "#e879a6";
 
-        heart.style.transition =
-            "transform 2.8s ease-in, opacity 2.8s ease-in";
-
-
-        document.body.appendChild(heart);
+        element.style.fontSize =
+            (15 + Math.random() * 20) + "px";
 
 
-        // Start falling animation
+        document.body.appendChild(element);
+
 
         requestAnimationFrame(() => {
 
-            heart.style.transform =
-                `translateY(${75 + Math.random() * 25}vh)
-                 rotate(${Math.random() * 300}deg)`;
+            element.style.transition =
+                `transform ${2 + Math.random() * 2}s ease-in,
+                 opacity 3s ease-in`;
 
-            heart.style.opacity = "0";
+
+            element.style.transform = `
+                translateY(${window.innerHeight + 100}px)
+                rotate(${Math.random() * 360}deg)
+            `;
+
+            element.style.opacity = "0";
 
         });
 
 
-        // Remove after animation
-
         setTimeout(() => {
 
-            heart.remove();
+            element.remove();
 
-        }, 3000);
+        }, 4000);
 
     }
 
 }
 
 
-// ======================================
+// ==========================================
 // 9. RESTART WEBSITE
-// ======================================
+// ==========================================
 
 const restartButton = document.getElementById("restart");
 
 
 restartButton.addEventListener("click", () => {
 
+
+    // Reset gift
+
+    giftOpened = false;
+
+    giftButton.classList.remove("open");
+
+
     // Reset balloons
 
     poppedBalloons = 0;
+
 
     balloons.forEach(balloon => {
 
@@ -317,30 +502,31 @@ restartButton.addEventListener("click", () => {
     balloonNext.classList.add("hidden");
 
 
-    // Reset cake candle
+    // Reset cake
 
     flame.classList.remove("out");
 
-
     blowButton.classList.remove("hidden");
 
-
     cakeResult.classList.add("hidden");
-
 
     cakeNext.classList.add("hidden");
 
 
-    // Return to starting screen
+    // Go back to first screen
 
     showScreen("giftScreen");
+
+
+    // Music continues playing
 
 });
 
 
-// ======================================
-// WEBSITE READY ❤️
-// ======================================
+// ==========================================
+// 10. WEBSITE READY
+// ==========================================
 
-console.log("Gunjan Birthday Surprise Website Ready ❤️");
-```
+console.log(
+    "Gunjan Birthday Surprise Website Ready! ❤️"
+);
