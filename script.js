@@ -145,16 +145,12 @@ if (giftButton) {
 
         giftOpened = true;
 
-        // Start music after first click
         startMusic();
 
-        // Open gift
         giftButton.classList.add("open");
 
-        // Premium sparkles
         createGiftSparkles();
 
-        // Move to birthday wish
         setTimeout(function () {
 
             showScreen("wishScreen");
@@ -237,6 +233,32 @@ function createGiftSparkles() {
 // ==========================================
 
 function showScreen(screenId) {
+
+    // Remove balloon messages whenever leaving the balloon screen
+
+    if (screenId !== "balloonScreen") {
+
+        balloons.forEach(function (balloon) {
+
+            const message = balloon.querySelector(".balloon-message");
+
+            if (message) {
+
+                message.classList.add("hidden");
+
+                message.style = "";
+
+                message.getAnimations().forEach(function (animation) {
+                    animation.cancel();
+                });
+
+                balloon.appendChild(message);
+
+            }
+
+        });
+
+    }
 
     screens.forEach(function (screen) {
 
@@ -472,29 +494,19 @@ if (blowButton) {
 
         cakeBlown = true;
 
-        // Turn off candle
-
         if (flame) {
             flame.classList.add("out");
         }
 
-        // Hide button
-
         blowButton.classList.add("hidden");
-
-        // Show birthday wish
 
         if (cakeResult) {
             cakeResult.classList.remove("hidden");
         }
 
-        // Show next button
-
         if (cakeNext) {
             cakeNext.classList.remove("hidden");
         }
-
-        // Grand celebration
 
         startFireworks();
 
@@ -519,8 +531,6 @@ function startFireworks() {
 
     const startTime = Date.now();
 
-    // Continuous fireworks for several seconds
-
     const interval = setInterval(function () {
 
         createFireworkBurst();
@@ -534,8 +544,6 @@ function startFireworks() {
         }
 
     }, 450);
-
-    // Extra floating celebration hearts
 
     createCelebrationHearts();
 
