@@ -1,9 +1,10 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>A Little Surprise for Gunjan ❤️</title>
 
     <link rel="stylesheet" href="style.css">
@@ -11,46 +12,91 @@
 
 <body>
 
-    <!-- Background Music -->
-    <audio id="birthdayMusic" src="music/birthday.mp3" loop></audio>
+    <!-- BACKGROUND MUSIC -->
 
-    <!-- Music Button -->
-    <button class="music-toggle" id="musicToggle">
-        ♫ Music
+    <audio id="birthdayMusic" loop preload="auto">
+        <source src="music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- MUSIC CONTROL -->
+
+    <button id="musicToggle" class="music-toggle">
+        ♫ <span>Music Off</span>
     </button>
 
-    <main>
+
+    <!-- MAIN WEBSITE -->
+
+    <main id="mainContainer">
+
 
         <!-- SECTION 1 : GIFT BOX -->
 
         <section class="screen active" id="giftScreen">
 
-            <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+            <div class="gift-content">
 
-            <h1>Gunjan, ye tumhare liye hai ❤️</h1>
+                <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
 
-            <p class="subline">
-                Ek chhota sa surprise... bas tumhare liye.
-            </p>
+                <h1>Gunjan, ye tumhare liye hai <span>♡</span></h1>
 
-            <button class="gift-button" id="openGift">
+                <p class="subline">
+                    Ek chhota sa surprise... bas tumhare liye.
+                </p>
 
-                <span class="gift-bow"></span>
-                <span class="gift-lid"></span>
 
-                <span class="gift-box">
-                    <span class="gift-ribbon"></span>
-                </span>
+                <!-- PREMIUM GIFT BOX -->
 
-                <span class="gift-sparkle">✦</span>
+                <div class="gift-area">
 
-            </button>
+                    <button id="openGift" class="gift-button">
 
-            <p class="hint">
-                Gift box par click karke open karo 🎁
-            </p>
+                        <span class="gift-shadow"></span>
+
+                        <span class="gift-box">
+
+                            <span class="gift-front-ribbon"></span>
+
+                            <span class="gift-side"></span>
+
+                        </span>
+
+                        <span class="gift-lid">
+
+                            <span class="lid-ribbon"></span>
+
+                        </span>
+
+                        <span class="gift-bow">
+
+                            <span class="bow-left"></span>
+
+                            <span class="bow-right"></span>
+
+                            <span class="bow-center"></span>
+
+                        </span>
+
+                        <span class="gift-sparkle sparkle-one">✦</span>
+
+                        <span class="gift-sparkle sparkle-two">♡</span>
+
+                        <span class="gift-sparkle sparkle-three">✧</span>
+
+                    </button>
+
+                </div>
+
+
+                <p class="hint">
+                    Tap to open your surprise 🎁
+                </p>
+
+            </div>
 
         </section>
+
 
 
         <!-- SECTION 2 : BIRTHDAY WISH -->
@@ -61,7 +107,9 @@
 
             <p class="eyebrow">TODAY IS YOUR DAY</p>
 
-            <h2>Happiest Birthday, <em>Gunjan!</em> ❤️</h2>
+            <h2>
+                Happiest Birthday, <em>Gunjan!</em> ❤️
+            </h2>
 
             <div class="message-card">
 
@@ -85,7 +133,9 @@
                     aur jaisi ho waisi hi wonderful bani raho!
                 </p>
 
-                <p><strong>Aaj ka din sirf tumhare naam! 💗</strong></p>
+                <p>
+                    <strong>Aaj ka din sirf tumhare naam! 💗</strong>
+                </p>
 
             </div>
 
@@ -96,11 +146,12 @@
         </section>
 
 
+
         <!-- SECTION 3 : FOUR BALLOONS -->
 
         <section class="screen" id="balloonScreen">
 
-            <p class="eyebrow">POP THE BALLOONS</p>
+            <p class="eyebrow">A LITTLE SURPRISE</p>
 
             <h2>
                 Ek chhota sa surprise...
@@ -108,8 +159,9 @@
             </h2>
 
             <p class="subline">
-                Har balloon ko pop karo ❤️
+                Chaaro balloons pop karo ❤️
             </p>
+
 
             <div class="balloon-row">
 
@@ -131,16 +183,23 @@
 
             </div>
 
-            <p class="balloon-status">
+
+            <p id="balloonStatus" class="balloon-status">
                 0 / 4 balloons popped
             </p>
 
-            <button class="next-btn hidden" id="balloonNext"
+
+            <button
+                class="next-btn hidden"
+                id="balloonNext"
                 data-next="personalScreen">
+
                 Surprise dekho →
+
             </button>
 
         </section>
+
 
 
         <!-- SECTION 4 : PERSONAL MESSAGE -->
@@ -151,7 +210,10 @@
 
             <p class="eyebrow">MADE JUST FOR YOU</p>
 
-            <h2>Sirf tumhare liye, <em>Gunjan</em></h2>
+            <h2>
+                Sirf tumhare liye, <em>Gunjan</em>
+            </h2>
+
 
             <div class="message-card">
 
@@ -187,6 +249,7 @@
 
             </div>
 
+
             <button class="next-btn" data-next="photosScreen">
                 Aage chalo →
             </button>
@@ -194,7 +257,8 @@
         </section>
 
 
-        <!-- SECTION 5 : FOUR PHOTOS -->
+
+        <!-- SECTION 5 : PHOTOGRAPHS -->
 
         <section class="screen" id="photosScreen">
 
@@ -208,29 +272,46 @@
                 Kuch yaadein jo hamesha special rahengi.
             </p>
 
+
             <div class="photo-string">
 
                 <figure class="polaroid tilt-left">
-                    <img src="images/photo1.jpg" alt="Memory 1">
-                    <figcaption>Beautiful moment ♡</figcaption>
+
+                    <img src="images/photo1.jpg" alt="Gunjan Photo 1">
+
+                    <figcaption>Beautiful Moment ♡</figcaption>
+
                 </figure>
 
+
                 <figure class="polaroid tilt-right">
-                    <img src="images/photo2.jpg" alt="Memory 2">
-                    <figcaption>Little happiness ✨</figcaption>
+
+                    <img src="images/photo2.jpg" alt="Gunjan Photo 2">
+
+                    <figcaption>Little Happiness ✨</figcaption>
+
                 </figure>
+
 
                 <figure class="polaroid tilt-left">
-                    <img src="images/photo3.jpg" alt="Memory 3">
-                    <figcaption>Sweet memory ♡</figcaption>
+
+                    <img src="images/photo3.jpg" alt="Gunjan Photo 3">
+
+                    <figcaption>Sweet Memory ♡</figcaption>
+
                 </figure>
 
+
                 <figure class="polaroid tilt-right">
-                    <img src="images/photo4.jpg" alt="Memory 4">
-                    <figcaption>Keep smiling 💗</figcaption>
+
+                    <img src="images/photo4.jpg" alt="Gunjan Photo 4">
+
+                    <figcaption>Keep Smiling 💗</figcaption>
+
                 </figure>
 
             </div>
+
 
             <button class="next-btn" data-next="admireScreen">
                 Ek aur baat →
@@ -239,7 +320,8 @@
         </section>
 
 
-        <!-- SECTION 6 : WHAT I LIKE ABOUT YOU -->
+
+        <!-- SECTION 6 : WHAT I ADMIRE ABOUT YOU -->
 
         <section class="screen" id="admireScreen">
 
@@ -249,6 +331,7 @@
                 Tumhari kuch baatein jo mujhe
                 <em>achi lagti hain</em>
             </h2>
+
 
             <article class="feature-card">
 
@@ -298,11 +381,13 @@
 
             </article>
 
+
             <button class="next-btn" data-next="cakeScreen">
                 Cake Time! →
             </button>
 
         </section>
+
 
 
         <!-- SECTION 7 : BIRTHDAY CAKE -->
@@ -319,6 +404,7 @@
                 Ek wish maango aur candle blow karo.
             </p>
 
+
             <div class="cake-wrap">
 
                 <div class="flame" id="flame"></div>
@@ -328,27 +414,41 @@
                 <div class="cake-top"></div>
 
                 <div class="cake">
-                    <span class="icing">♡ ♡ ♡</span>
+
+                    <span class="icing">
+                        ♡　♡　♡
+                    </span>
+
                 </div>
 
                 <div class="cake-plate"></div>
 
             </div>
 
+
             <button class="next-btn" id="blowCandle">
                 Candle Blow Karo 🕯️
             </button>
 
+
             <p class="cake-result hidden" id="cakeResult">
+
                 Yayyy! Tumhari har wish poori ho! ❤️✨
+
             </p>
 
-            <button class="next-btn hidden" id="cakeNext"
+
+            <button
+                class="next-btn hidden"
+                id="cakeNext"
                 data-next="finalScreen">
+
                 Last Message →
+
             </button>
 
         </section>
+
 
 
         <!-- SECTION 8 : FINAL MESSAGE -->
@@ -359,7 +459,10 @@
 
             <p class="eyebrow">ONE LAST THING</p>
 
-            <h2>Ek aakhri baat, <em>Gunjan!</em></h2>
+            <h2>
+                Ek aakhri baat, <em>Gunjan!</em>
+            </h2>
+
 
             <div class="message-card">
 
@@ -402,11 +505,15 @@
                     Aur haan... PARTY ABHI PENDING HAI! 😂
                 </p>
 
-                <p>Yaad se de dena! 😉</p>
+                <p>
+                    Yaad se de dena! 😉
+                </p>
 
             </div>
 
+
             <div class="end-heart">♡</div>
+
 
             <button class="restart-btn" id="restart">
                 Dobara dekho ↻
@@ -414,10 +521,14 @@
 
         </section>
 
+
     </main>
+
+
+    <!-- JAVASCRIPT -->
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
-```
